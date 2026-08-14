@@ -101,7 +101,7 @@ export function AppointmentsPage() {
                 {user?.role === 'doctor' && ['confirmed', 'completed'].includes(appointment.status) && (
                   <Link className="button secondary" to={`/app/appointments/${appointment.id}/care`}><ClipboardPlus size={17} />Notes &amp; medicines</Link>
                 )}
-                {user?.role === 'owner' && appointment.status === 'completed' && (
+                {user?.role === 'owner' && (appointment.status === 'completed' || (appointment.status === 'confirmed' && new Date(appointment.scheduled_start) < new Date())) && (
                   <button className="button secondary" onClick={() => void openConsultation(appointment.id)}>
                     <FileText size={17} />View Care Records
                   </button>

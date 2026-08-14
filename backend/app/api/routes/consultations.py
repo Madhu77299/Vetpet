@@ -148,6 +148,7 @@ def create_consultation(
         raise HTTPException(status_code=409, detail="Consultation already exists")
     validate_follow_up(payload.follow_up_date)
     consultation = Consultation(appointment_id=appointment.id, **payload.model_dump())
+    appointment.status = AppointmentStatus.COMPLETED
     db.add(consultation)
     db.flush()
     sync_follow_up_reminder(db, consultation, doctor.id)

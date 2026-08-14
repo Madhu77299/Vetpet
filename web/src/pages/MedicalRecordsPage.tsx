@@ -38,9 +38,12 @@ export function MedicalRecordsPage() {
     setSelectedPetId(pets[0].id)
   }
 
-  // Filter completed consultations for the selected pet
+  // Filter completed or past confirmed consultations for the selected pet
   const completedConsultations = appointments.filter(
-    (app) => app.pet_id === selectedPetId && app.status === 'completed'
+    (app) =>
+      app.pet_id === selectedPetId &&
+      (app.status === 'completed' ||
+        (app.status === 'confirmed' && new Date(app.scheduled_start) < new Date()))
   )
 
   const records = recordsQuery.data ?? []
