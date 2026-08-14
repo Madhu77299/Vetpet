@@ -1,8 +1,8 @@
-import { CalendarDays, Clipboard, FileText, Download, UploadCloud, Plus, X, FileHeart, Trash2 } from 'lucide-react'
+import { CalendarDays, Clipboard, FileText, Download, UploadCloud, X, FileHeart, Trash2 } from 'lucide-react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useState } from 'react'
 import { api, ApiError } from '../api/client'
-import { EmptyBlock, ErrorBlock, LoadingBlock } from '../components/Feedback'
+import { EmptyBlock, LoadingBlock } from '../components/Feedback'
 import type { Pet, MedicalRecord, Appointment } from '../types'
 
 interface Consultation {
