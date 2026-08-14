@@ -79,3 +79,27 @@ export interface Notification {
   created_at: string
   read_at: string | null
 }
+
+export interface MedicalDocument {
+  id: string
+  medical_record_id: string
+  original_filename: string
+  content_type: string
+  size_bytes: number
+  sha256: string
+  created_at: string
+}
+
+export interface MedicalRecord {
+  id: string
+  pet_id: string
+  recorded_by_user_id: string
+  record_type: 'vaccination' | 'lab_report' | 'consultation' | 'medication' | 'allergy' | 'surgery' | 'other'
+  title: string
+  details: string | null
+  occurred_on: string
+  created_at: string
+  updated_at: string
+  documents: MedicalDocument[]
+}
+

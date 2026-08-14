@@ -1,4 +1,4 @@
-import { Bell, CalendarDays, FileVideo, LayoutDashboard, LogOut, Menu, PawPrint, ShieldCheck, Stethoscope, Video, X } from 'lucide-react'
+import { Bell, CalendarDays, FileVideo, LayoutDashboard, LogOut, Menu, PawPrint, ShieldCheck, Stethoscope, Video, X, FileHeart } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -15,6 +15,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const links = [
     { to: '/app', label: 'Overview', icon: LayoutDashboard, end: true },
     ...(user.role === 'owner' ? [{ to: '/app/pets', label: 'My pets', icon: PawPrint }] : []),
+    ...(user.role === 'owner' ? [{ to: '/app/medical-records', label: 'Medical records', icon: FileHeart }] : []),
     ...(user.role !== 'admin' ? [{ to: '/app/appointments', label: 'Appointments', icon: Video }] : []),
     { to: '/app/doctors', label: 'Veterinarians', icon: Stethoscope },
     ...(user.role === 'doctor' ? [{ to: '/app/availability', label: 'My availability', icon: CalendarDays }] : []),

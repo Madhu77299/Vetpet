@@ -14,6 +14,7 @@ import { CallPage } from './pages/CallPage'
 import { DoctorRecordsPage } from './pages/DoctorRecordsPage'
 import { ClinicalCarePage } from './pages/ClinicalCarePage'
 import { NotificationsPage } from './pages/NotificationsPage'
+import { MedicalRecordsPage } from './pages/MedicalRecordsPage'
 
 function ProtectedApp() {
   const { user } = useAuth()
@@ -30,6 +31,7 @@ function ProtectedApp() {
         <Route path="recordings" element={user.role === 'doctor' ? <DoctorRecordsPage /> : <Navigate to="/app" replace />} />
         <Route path="appointments/:appointmentId/care" element={user.role === 'doctor' ? <ClinicalCarePage /> : <Navigate to="/app" replace />} />
         <Route path="notifications" element={user.role === 'admin' ? <Navigate to="/app" replace /> : <NotificationsPage />} />
+        <Route path="medical-records" element={user.role === 'owner' ? <MedicalRecordsPage /> : <Navigate to="/app" replace />} />
         <Route path="admin/doctors" element={user.role === 'admin' ? <AdminDoctorsPage /> : <Navigate to="/app" replace />} />
         <Route
           path="pets"
