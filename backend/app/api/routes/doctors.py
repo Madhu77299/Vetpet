@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
@@ -83,15 +83,34 @@ def create_availability(
     )
     if overlap is not None:
         raise HTTPException(status_code=409, detail="Availability overlaps an existing slot")
-    slot = DoctorAvailability(
-        doctor_id=profile.id,
-        starts_at=payload.starts_at,
-        ends_at=payload.ends_at,
-    )
-    db.add(slot)
+    
+    current_start = payload.starts_at.astimezone(UTC)
+    ends_at_utc = payload.ends_at.astimezone(UTC)
+    duration = timedelta(minutes=30)
+    
+    slots_to_create = []
+    while current_start + duration <= ends_at_utc:
+        slot_end = current_start + duration
+        slot = DoctorAvailability(
+            doctor_id=profile.id,
+            starts_at=current_start,
+            ends_at=slot_end,
+        )
+        slots_to_create.append(slot)
+        current_start = slot_end
+        
+    if not slots_to_create:
+        slot = DoctorAvailability(
+            doctor_id=profile.id,
+            starts_at=payload.starts_at,
+            ends_at=payload.ends_at,
+        )
+        slots_to_create.append(slot)
+        
+    db.add_all(slots_to_create)
     db.commit()
-    db.refresh(slot)
-    return slot
+    db.refresh(slots_to_create[0])
+    return slots_to_create[0]
 
 
 @router.get("/me/availability", response_model=list[AvailabilityResponse])
