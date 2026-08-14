@@ -32,6 +32,7 @@ from app.schemas.consultation import (
     PrescriptionWrite,
 )
 from app.services.notifications import make_notification
+from app.services.scheduling import complete_and_shift_subsequent_appointments
 
 router = APIRouter()
 DoctorUser = Annotated[User, Depends(require_roles(UserRole.DOCTOR))]
@@ -148,7 +149,7 @@ def create_consultation(
         raise HTTPException(status_code=409, detail="Consultation already exists")
     validate_follow_up(payload.follow_up_date)
     consultation = Consultation(appointment_id=appointment.id, **payload.model_dump())
-    appointment.status = AppointmentStatus.COMPLETED
+    complete_and_shift_subsequent_appointments(db, appointment)
     db.add(consultation)
     db.flush()
     sync_follow_up_reminder(db, consultation, doctor.id)

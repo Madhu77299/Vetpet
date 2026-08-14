@@ -25,6 +25,7 @@ from app.schemas.appointment import (
     AppointmentResponse,
 )
 from app.services.notifications import make_notification, notification_user_for_doctor
+from app.services.scheduling import complete_and_shift_subsequent_appointments
 
 router = APIRouter(prefix="/appointments")
 OwnerUser = Annotated[User, Depends(require_roles(UserRole.OWNER))]
@@ -295,7 +296,7 @@ def complete_appointment(
         raise HTTPException(status_code=409, detail="Only confirmed appointments can be completed")
     if as_utc(appointment.scheduled_start) > datetime.now(UTC):
         raise HTTPException(status_code=409, detail="Appointment has not started yet")
-    appointment.status = AppointmentStatus.COMPLETED
+    complete_and_shift_subsequent_appointments(db, appointment)
     db.commit()
     db.refresh(appointment)
     return appointment
