@@ -56,8 +56,17 @@ export function CallPage() {
       peer.current = connection; stream.getTracks().forEach((track) => connection.addTrack(track, stream))
       connection.ontrack = (event) => { if (remoteVideo.current) remoteVideo.current.srcObject = event.streams[0]; setHasRemoteVideo(true) }
       connection.onconnectionstatechange = () => setStatus(connection.connectionState === 'connected' ? 'Connected' : connection.connectionState)
-      const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
-      const ws = new WebSocket(`${protocol}//${location.host}/api/v1/calls/ws/${appointmentId}`)
+      let wsUrl: string
+      const envApiUrl = import.meta.env.VITE_API_URL
+      if (envApiUrl && envApiUrl.startsWith('http')) {
+        const wsProtocol = envApiUrl.startsWith('https:') ? 'wss:' : 'ws:'
+        const urlObj = new URL(envApiUrl)
+        wsUrl = `${wsProtocol}//${urlObj.host}${urlObj.pathname}/calls/ws/${appointmentId}`
+      } else {
+        const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
+        wsUrl = `${protocol}//${location.host}/api/v1/calls/ws/${appointmentId}`
+      }
+      const ws = new WebSocket(wsUrl)
       socket.current = ws
       connection.onicecandidate = (event) => { if (event.candidate && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'ice-candidate', candidate: event.candidate.toJSON() })) }
       ws.onopen = () => { ws.send(JSON.stringify({ type: 'auth', token: tokenStore.get() })); setStatus('Waiting for the other participant…') }
