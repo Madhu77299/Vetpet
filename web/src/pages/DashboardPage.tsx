@@ -14,8 +14,8 @@ export function DashboardPage() {
         <section><div className="section-heading"><h2>Quick actions</h2></div><div className="action-grid">
           <Link className="action-tile" to="/app/pets"><span className="tile-icon mint"><PawPrint /></span><div><h3>My pets</h3><p>Profiles and health details</p></div><ChevronRight /></Link>
           <Link className="action-tile" to="/app/doctors"><span className="tile-icon blue"><Stethoscope /></span><div><h3>Find a veterinarian</h3><p>Browse verified doctors</p></div><ChevronRight /></Link>
-          <div className="action-tile disabled"><span className="tile-icon amber"><CalendarDays /></span><div><h3>Appointments</h3><p>Booking screen coming next</p></div></div>
-          <div className="action-tile disabled"><span className="tile-icon rose"><FileHeart /></span><div><h3>Medical records</h3><p>Clinical history coming next</p></div></div>
+          <Link className="action-tile" to="/app/appointments"><span className="tile-icon amber"><CalendarDays /></span><div><h3>Appointments</h3><p>Manage and join consultations</p></div><ChevronRight /></Link>
+          <Link className="action-tile" to="/app/appointments"><span className="tile-icon rose"><FileHeart /></span><div><h3>Medical records</h3><p>Clinical notes and prescriptions</p></div><ChevronRight /></Link>
         </div></section>
         <section className="empty-panel"><Bell /><div><h3>No urgent reminders</h3><p>Medicine, vaccination, and follow-up reminders will appear here.</p></div></section>
       </> : <section className="hero-card"><div><span className="hero-kicker">Professional account</span><h2>Welcome to your veterinary workspace.</h2><p>Availability, appointment, patient, and consultation screens will connect to the existing backend next.</p></div><Stethoscope className="hero-mark" /></section>}
