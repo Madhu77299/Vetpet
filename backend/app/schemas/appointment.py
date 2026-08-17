@@ -10,6 +10,7 @@ class AppointmentCreate(BaseModel):
     availability_id: str
     reason: str = Field(min_length=3, max_length=2000)
     consultation_type: str = Field(default="video", pattern="^(video|audio)$")
+    duration_minutes: int = Field(default=30, ge=15, le=480)
 
 
 class AppointmentReschedule(BaseModel):

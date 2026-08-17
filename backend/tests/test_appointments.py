@@ -189,3 +189,51 @@ def test_owner_cannot_book_another_owners_pet(
 
     assert book(client, second_headers, first_pet, slot_id).status_code == 404
     assert book(client, first_headers, first_pet, slot_id).status_code == 201
+
+
+def test_appointment_custom_duration_splits_slot(
+    client: TestClient, db_session: Session
+) -> None:
+    owner_headers, pet_id = create_owner_and_pet(client, "duration")
+    doctor_headers, _ = create_doctor(client, db_session, "duration")
+    
+    # Create a 60-minute slot
+    starts_at = datetime.now(UTC) + timedelta(days=2)
+    response = client.post(
+        "/api/v1/doctors/me/availability",
+        json={
+            "starts_at": starts_at.isoformat(),
+            "ends_at": (starts_at + timedelta(minutes=60)).isoformat(),
+        },
+        headers=doctor_headers,
+    )
+    assert response.status_code == 201
+    slot_id = response.json()["id"]
+    
+    # Book a 15-minute appointment on the 60-minute slot
+    booked = client.post(
+        "/api/v1/appointments",
+        json={
+            "pet_id": pet_id,
+            "availability_id": slot_id,
+            "reason": "Persistent cough",
+            "duration_minutes": 15,
+        },
+        headers=owner_headers,
+    )
+    assert booked.status_code == 201
+    
+    db_session.expire_all()
+    from app.models.domain import DoctorAvailability
+    old_slot = db_session.get(DoctorAvailability, slot_id)
+    assert old_slot.is_booked is True
+    assert (old_slot.ends_at - old_slot.starts_at).total_seconds() == 15 * 60
+    
+    remaining_slots = db_session.scalars(
+        select(DoctorAvailability).where(
+            DoctorAvailability.doctor_id == old_slot.doctor_id,
+            DoctorAvailability.is_booked.is_(False)
+        )
+    ).all()
+    new_slot = next(s for s in remaining_slots if s.starts_at == old_slot.ends_at)
+    assert (new_slot.ends_at - new_slot.starts_at).total_seconds() == 15 * 60

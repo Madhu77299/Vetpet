@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -106,16 +106,39 @@ def book_appointment(
 ) -> Appointment:
     get_owned_pet(db, payload.pet_id, owner.id)
     slot = get_open_slot(db, payload.availability_id)
+    
+    slot_duration = int((slot.ends_at - slot.starts_at).total_seconds() / 60)
+    if payload.duration_minutes > slot_duration:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Requested duration ({payload.duration_minutes}m) exceeds slot availability ({slot_duration}m)"
+        )
+        
+    appt_end = slot.starts_at + timedelta(minutes=payload.duration_minutes)
+    
     appointment = Appointment(
         pet_id=payload.pet_id,
         doctor_id=slot.doctor_id,
         availability_id=slot.id,
         scheduled_start=slot.starts_at,
-        scheduled_end=slot.ends_at,
+        scheduled_end=appt_end,
         reason=payload.reason.strip(),
         consultation_type=payload.consultation_type,
     )
-    slot.is_booked = True
+    
+    if payload.duration_minutes < slot_duration:
+        remaining_slot = DoctorAvailability(
+            doctor_id=slot.doctor_id,
+            starts_at=appt_end,
+            ends_at=slot.ends_at,
+            is_booked=False,
+        )
+        db.add(remaining_slot)
+        slot.ends_at = appt_end
+        slot.is_booked = True
+    else:
+        slot.is_booked = True
+        
     db.add(appointment)
     doctor_user_id = notification_user_for_doctor(db, slot.doctor_id)
     if doctor_user_id:
