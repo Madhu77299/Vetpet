@@ -24,7 +24,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   try {
     response = await fetch(`${API_BASE}${path}`, { ...options, headers })
   } catch {
-    throw new ApiError('Unable to reach VetPet Connect. Is the backend running?', 0)
+    throw new ApiError('Unable to reach Pet Raksha. Is the backend running?', 0)
   }
 
   const body = response.status === 204 ? null : await response.json().catch(() => null)

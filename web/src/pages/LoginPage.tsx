@@ -20,7 +20,7 @@ export function LoginPage() {
     <main className="auth-layout">
       <section className="auth-hero">
         <div className="hero-content">
-          <span className="brand light"><PawPrint /> VetPet Connect</span>
+          <span className="brand light"><PawPrint /> Pet Raksha</span>
           <h1>Thoughtful veterinary care, wherever you are.</h1>
           <p>Manage pet health records, meet verified veterinarians, and keep every treatment organized.</p>
           <div className="feature-list">
@@ -32,13 +32,13 @@ export function LoginPage() {
       </section>
       <section className="auth-panel">
         <form className="auth-card" onSubmit={submit}>
-          <div className="mobile-brand brand"><PawPrint /> VetPet Connect</div>
+          <div className="mobile-brand brand"><PawPrint /> Pet Raksha</div>
           <div><span className="eyebrow">Welcome back</span><h2>Sign in to your account</h2><p>Continue managing your pet's healthcare.</p></div>
           <label>Email address<div className="input-with-icon"><Mail /><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required placeholder="you@example.com" /></div></label>
           <label>Password<div className="input-with-icon"><LockKeyhole /><input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required placeholder="Your password" /></div></label>
           {error && <div className="inline-error" role="alert">{error}</div>}
           <button className="button primary full" disabled={loading}>{loading ? <><span className="spinner small" />Signing in…</> : 'Sign in'}</button>
-          <p className="auth-switch">New to VetPet Connect? <Link to="/register">Create an account</Link></p>
+          <p className="auth-switch">New to Pet Raksha? <Link to="/register">Create an account</Link></p>
         </form>
       </section>
     </main>

@@ -298,7 +298,7 @@ def download_prescription_pdf(
 
     buffer = BytesIO()
     canvas = Canvas(buffer, pagesize=A4)
-    y = pdf_line(canvas, "VetPet Connect - Veterinary Prescription", 800, bold=True)
+    y = pdf_line(canvas, "Pet Raksha - Veterinary Prescription", 800, bold=True)
     y = pdf_line(canvas, f"Pet: {pet.name} ({pet.species})", y)
     y = pdf_line(canvas, f"Veterinarian: {doctor.user.full_name}", y)
     y = pdf_line(canvas, f"Qualification: {doctor.qualification}", y)

@@ -3,9 +3,9 @@ requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vetpet-connect-api"
+name = "pet-raksha-api"
 version = "0.1.0"
-description = "Backend API for VetPet Connect"
+description = "Backend API for Pet Raksha"
 requires-python = ">=3.11"
 dependencies = [
   "alembic>=1.14,<2.0",

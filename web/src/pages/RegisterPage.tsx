@@ -44,9 +44,9 @@ export function RegisterPage() {
     <main className="register-page">
       <div className="register-shell">
         <Link className="back-link" to="/login"><ArrowLeft size={18} />Back to sign in</Link>
-        <div className="brand"><PawPrint />VetPet Connect</div>
+        <div className="brand"><PawPrint />Pet Raksha</div>
         <form className="register-card" onSubmit={submit}>
-          <header><span className="eyebrow">Join the platform</span><h1>Create your account</h1><p>Choose how you will use VetPet Connect.</p></header>
+          <header><span className="eyebrow">Join the platform</span><h1>Create your account</h1><p>Choose how you will use Pet Raksha.</p></header>
           <div className="role-tabs" role="group" aria-label="Account type">
             <button type="button" className={role === 'owner' ? 'active' : ''} onClick={() => setRole('owner')}>Pet owner<small>Manage pets and their care</small></button>
             <button type="button" className={role === 'doctor' ? 'active' : ''} onClick={() => setRole('doctor')}>Veterinarian<small>Provide professional care</small></button>

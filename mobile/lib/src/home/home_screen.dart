@@ -14,7 +14,7 @@ class HomeScreen extends ConsumerWidget {
     if (user == null) return const SizedBox.shrink();
     return Scaffold(
       appBar: AppBar(
-        title: const Text('VetPet Connect'),
+        title: const Text('Pet Raksha'),
         actions: [
           IconButton(
             tooltip: 'Sign out',
@@ -47,7 +47,7 @@ class HomeScreen extends ConsumerWidget {
               _ActionCard(
                 icon: Icons.medical_services_rounded,
                 title: 'Find a veterinarian',
-                description: 'Browse veterinarians verified by VetPet Connect.',
+                description: 'Browse veterinarians verified by Pet Raksha.',
                 onTap: () => context.push('/doctors'),
               ),
               const SizedBox(height: 12),

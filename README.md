@@ -1,6 +1,6 @@
-# VetPet Connect
+# Pet Raksha
 
-VetPet Connect is an AI-assisted veterinary telehealth platform for pet owners,
+Pet Raksha is an AI-assisted veterinary telehealth platform for pet owners,
 veterinarians, and platform administrators.
 
 ## Repository layout

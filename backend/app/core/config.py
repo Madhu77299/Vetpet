@@ -5,11 +5,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "VetPet Connect API"
+    app_name: str = "Pet Raksha API"
     app_env: str = "development"
     debug: bool = False
     api_v1_prefix: str = "/api/v1"
-    database_url: str = "sqlite:///./vetpet.db"
+    database_url: str = "sqlite:///./petraksha.db"
     jwt_secret_key: str = "development-only-change-me-before-production"
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30

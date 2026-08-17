@@ -27,11 +27,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="app-layout">
       <header className="mobile-header">
         <button className="icon-button" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu /></button>
-        <span className="brand"><PawPrint /> VetPet Connect</span>
+        <span className="brand"><PawPrint /> Pet Raksha</span>
       </header>
       {open && <button className="sidebar-backdrop" onClick={() => setOpen(false)} aria-label="Close navigation" />}
       <aside className={`sidebar ${open ? 'open' : ''}`}>
-        <div className="sidebar-brand"><PawPrint /><span>VetPet Connect</span><button className="close-nav" onClick={() => setOpen(false)}><X /></button></div>
+        <div className="sidebar-brand"><PawPrint /><span>Pet Raksha</span><button className="close-nav" onClick={() => setOpen(false)}><X /></button></div>
         <nav>
           {links.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} onClick={() => setOpen(false)}><Icon size={19} />{label}{label === 'Notifications' && unreadCount > 0 && <small className="notification-count">{unreadCount > 99 ? '99+' : unreadCount}</small>}</NavLink>
